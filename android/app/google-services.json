@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "497864912269",
+    "firebase_url": "https://frogger-royale-default-rtdb.firebaseio.com",
+    "project_id": "frogger-royale",
+    "storage_bucket": "frogger-royale.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:497864912269:android:9b65bae3db7128172da1c4",
+        "android_client_info": {
+          "package_name": "com.froggerroyale.frogger_royale"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB5gnkrf_465GOxWrxRp0pn9DkDQoBtJS8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

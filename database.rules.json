@@ -1,0 +1,24 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "rooms": {
+      "$room": {
+        ".read": "auth != null",
+        ".write": "auth != null && ((!data.exists() && newData.child('host').val() == auth.uid) || (data.exists() && data.child('host').val() == auth.uid))",
+        "players": {
+          "$slot": {
+            ".write": "auth != null && root.child('rooms').child($room).child('status').val() == 'lobby' && ($slot == 's1' || $slot == 's2' || $slot == 's3') && ((!data.exists() && newData.child('uid').val() == auth.uid) || (data.child('uid').val() == auth.uid && !newData.exists()))",
+            ".validate": "newData.hasChildren(['uid','name']) && newData.child('uid').isString() && newData.child('name').isString() && newData.child('name').val().length <= 16"
+          }
+        },
+        "inputs": {
+          "$uid": {
+            ".write": "auth != null && auth.uid == $uid && root.child('rooms').child($room).child('status').val() == 'running' && (root.child('rooms').child($room).child('players').child('s0').child('uid').val() == auth.uid || root.child('rooms').child($room).child('players').child('s1').child('uid').val() == auth.uid || root.child('rooms').child($room).child('players').child('s2').child('uid').val() == auth.uid || root.child('rooms').child($room).child('players').child('s3').child('uid').val() == auth.uid)",
+            ".validate": "newData.hasChildren(['seq','dx','dy']) && newData.child('seq').isNumber() && newData.child('dx').isNumber() && newData.child('dy').isNumber() && ((newData.child('dx').val() == 0 && (newData.child('dy').val() == -1 || newData.child('dy').val() == 1)) || (newData.child('dy').val() == 0 && (newData.child('dx').val() == -1 || newData.child('dx').val() == 1)))"
+          }
+        }
+      }
+    }
+  }
+}
